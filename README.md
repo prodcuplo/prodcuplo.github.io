@@ -46,6 +46,7 @@ Node 20 ou plus. Aucune dépendance à installer.
 | Salaire d'un apprenti | service-public F2918 | Les 9 montants publiés |
 | Frais d'inscription et CVEC | service-public F2865 | Montants publiés |
 | Aide à la mobilité master | etudiant.gouv.fr | Les 4 conditions |
+| Repas Crous à 1 € | service-public A18811, etudiant.gouv.fr (avril 2026) | Prix 1 €, un repas par service, coût mensuel = repas x 52 / 12 |
 | Loyer plafond APL | Barème Caf au 1er octobre 2026 | Valeurs publiées, rapport colocation |
 | Budget mensuel | Aucune (additions) | Additions |
 | Crous ou privé, 30 pages ville | Données ouvertes Crous, carte des loyers du ministère | Contrôles de vraisemblance |

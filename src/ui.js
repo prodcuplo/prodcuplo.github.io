@@ -116,6 +116,18 @@
       });
     },
 
+    repas: function () {
+      onSubmit(function () {
+        var m = num('midis'), so = num('soirs');
+        if (isNaN(m) || isNaN(so)) return err('Indiquez le nombre de déjeuners et de dîners par semaine, de 0 à 7.');
+        var r = C.repasCrous(D.b, m, so);
+        show('<p>Votre budget repas au Crous, à ' + eur(D.b.prix_repas, 0) + ' le repas</p><span class="big">' + eur(r.cout_mois) + ' par mois</span>' +
+          '<p>' + r.repas_semaine + ' repas par semaine, soit ' + eur(r.cout_semaine) + ' par semaine. Le montant par mois est une moyenne sur l\'année (52 semaines divisées par 12), en supposant que vous mangez au Crous toutes les semaines. Suppléments non compris.</p>' +
+          (r.repas_semaine > 0 ? '<p class="muted">Pour comparer : à l\'ancien tarif de ' + eur(D.b.ancien_tarif_non_boursier) + ' payé avant le 4 mai 2026 par les étudiants qui n\'étaient ni boursiers ni en situation de précarité, ces repas auraient coûté ' + eur(r.ancien_tarif_mois) + ' par mois.</p>' : '') +
+          '<p class="muted">Pensez à payer avec Izly : sans compte Izly actif, le tarif normal est appliqué.</p>' + ESTIM);
+      });
+    },
+
     apl: function () {
       onSubmit(function () {
         var loyer = num('loyer');

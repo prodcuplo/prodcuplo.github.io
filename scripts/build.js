@@ -246,6 +246,33 @@ ${sourcesBox([b.source, { titre: b.texte.titre + ' relatif à l\'aide à la mobi
   });
 }
 
+// 5 bis. Repas Crous à 1 €
+{
+  const b = B.repas_crous;
+  tool({
+    path: '/outils/repas-crous-1-euro/', short: 'Repas Crous à 1 €', card: 'Ce que coûtent vos repas au Resto\'U par semaine et par mois.',
+    title: 'Repas Crous à 1 € pour tous les étudiants : conditions et coût par mois',
+    description: `Depuis le ${dateFr(b.date_effet)}, le repas Crous coûte ${nb(b.prix_repas)} € pour tous les étudiants, un par service. Calculez votre budget repas par semaine et par mois.`,
+    h1: 'Repas Crous à 1 € : votre budget repas par mois', tool: 'repas', data: { b },
+    body: `<p class="lead">Depuis le ${dateFr(b.date_effet)}, tous les étudiants paient ${eur(b.prix_repas)} le repas dans les restaurants Crous, boursiers ou non. Indiquez combien de fois par semaine vous y mangez.</p>
+<div class="card"><form id="calc" class="calc" novalidate><div class="cols">
+${field('midis', 'Déjeuners au Crous par semaine', 'min="0" max="7" step="1" value="5" required', 'De 0 à 7.')}
+${field('soirs', 'Dîners au Crous par semaine', 'min="0" max="7" step="1" value="0" required', 'Seulement si un restaurant Crous ouvert le soir est près de chez vous.')}
+</div>${submit()}</form>${RESULT}</div>
+${officiel(b.source.url, 'actualité « Le repas à 1 € accessible à tous les étudiants » de service-public.gouv.fr')}
+<h2>Qui y a droit ?</h2>
+<p>Le repas à ${eur(b.prix_repas)} est proposé :</p>
+<ul>${b.beneficiaires.map((x) => `<li>aux ${esc(x)} ;</li>`).join('')}</ul>
+<p>Il faut payer avec un compte Izly actif, qui sert à justifier de votre statut. Sans Izly, le tarif normal du restaurant est appliqué.</p>
+<h2>Ce que comprend le repas</h2>
+<p>Le repas à ${eur(b.prix_repas)} comprend ${esc(b.composition)}. Vous ne pouvez en prendre qu'un par service : un le midi, et un le soir dans les restaurants Crous ouverts le soir. Il est servi dans tous les restaurants Crous et, lorsque c'est possible, dans les autres points de vente des Crous comme les cafétérias.</p>
+<h2>Ce qui a changé</h2>
+<p>Avant le ${dateFr(b.date_effet)}, le repas à ${eur(b.prix_repas)} était réservé aux étudiants boursiers et aux non-boursiers en situation de précarité. Les autres étudiants payaient le tarif social de ${eur(b.ancien_tarif_non_boursier, 2)} par repas. La mesure figure dans la ${esc(b.texte.titre)}.</p>
+<section class="sources" aria-labelledby="meth"><h2 id="meth">Méthode du calcul</h2><p>Coût par semaine : nombre de repas multiplié par ${eur(b.prix_repas)}. Coût par mois : moyenne sur l'année, soit le coût par semaine multiplié par 52 et divisé par 12. Le calcul suppose que vous mangez au Crous toutes les semaines : pendant les vacances et les fermetures des restaurants, la dépense réelle est plus faible. Les suppléments ne sont pas comptés.</p></section>
+${sourcesBox([b.source, b.source_complementaire])}`,
+  });
+}
+
 // 6. Loyer plafond APL
 {
   const b = B.apl_loyers_plafonds;
@@ -292,6 +319,7 @@ ${submit('Calculer mon reste à vivre')}</form>${RESULT}</div>
 <ul>
 <li><a href="/outils/echelon-bourse/">Bourse</a> : de ${eur(B.bourse.montants_annuels[0] / 10, 2)} à ${eur(B.bourse.montants_annuels[7] / 10, 2)} par mois sur 10 mois selon l'échelon. Attention, elle n'est pas versée en juillet et en août, sauf cas particuliers.</li>
 <li><a href="/outils/frais-inscription-cvec/">Frais annuels</a> : ${eur(B.inscription.formations[0].normal)} en licence ou ${eur(B.inscription.formations[1].normal)} en master, plus ${eur(B.inscription.cvec)} de CVEC, sauf pour les boursiers.</li>
+<li><a href="/outils/repas-crous-1-euro/">Repas au Crous</a> : ${eur(B.repas_crous.prix_repas)} le repas pour tous les étudiants depuis le ${dateFr(B.repas_crous.date_effet)}, un par service.</li>
 <li><a href="/outils/gratification-stage/">Stage</a> : ${nb(B.gratification_stage.taux_horaire_min, 2)} € par heure au minimum au-delà de deux mois.</li>
 <li>Loyer : consultez les <a href="/villes/">loyers Crous et privés de votre ville</a>.</li>
 </ul>
@@ -409,6 +437,7 @@ ${table('', ['Sujet', 'Source', 'Date'], [
     ['Salaire des apprentis', `<a href="${B.apprenti.source.url}">${esc(B.apprenti.source.titre)}</a>`, 'Vérifiée par l\'éditeur le ' + dateFr(B.apprenti.source.verifie_le)],
     ['Droits d\'inscription et CVEC ' + B.inscription.annee, `<a href="${B.inscription.source.url}">${esc(B.inscription.source.titre)}</a>`, 'Vérifiée par l\'éditeur le ' + dateFr(B.inscription.source.verifie_le)],
     ['Aide à la mobilité en master', `<a href="${B.mobilite_master.source.url}">${esc(B.mobilite_master.source.titre)}</a>`, 'Publiée le ' + dateFr(B.mobilite_master.source.verifie_le)],
+    ['Repas Crous à 1 €', `<a href="${B.repas_crous.source.url}">${esc(B.repas_crous.source.titre)}</a>`, 'Mise à jour par l\'éditeur le ' + dateFr(B.repas_crous.source.mis_a_jour_le)],
     ['Loyers plafonds des aides au logement', `<a href="${B.apl_loyers_plafonds.source.url}">${esc(B.apl_loyers_plafonds.source.titre)}</a>`, 'En vigueur au ' + dateFr(B.apl_loyers_plafonds.date_effet)],
     ['Résidences Crous', `<a href="${V.sources.crous.page}">${esc(V.sources.crous.titre)}</a>`, 'Téléchargé le ' + dateFr(V.genere_le)],
     ['Loyers privés', `<a href="${V.sources.loyers.page}">${esc(V.sources.loyers.titre)}</a><br><span class="muted">${esc(V.sources.loyers.mention)}</span>`, V.sources.loyers.millesime],

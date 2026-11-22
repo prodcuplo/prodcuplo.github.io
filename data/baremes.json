@@ -435,6 +435,35 @@
       "url": "https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000034675851"
     }
   },
+  "repas_crous": {
+    "prix_repas": 1,
+    "date_effet": "2026-05-04",
+    "ancien_tarif_non_boursier": 3.3,
+    "max_par_service": 1,
+    "beneficiaires": ["titulaires d'une carte d'étudiant", "titulaires d'une carte d'étudiant des métiers (apprentis et alternants)", "doctorants", "volontaires en service civique"],
+    "composition": "un plat principal et, au plus, deux périphériques (entrée, fromage, dessert, fruit…) ; les suppléments sont payants et leur prix varie selon les Crous",
+    "condition_paiement": "payer avec un compte Izly actif, à défaut le tarif normal est appliqué",
+    "source": {
+      "titre": "Le repas à 1 € accessible à tous les étudiants",
+      "editeur": "Service Public",
+      "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18811",
+      "mis_a_jour_le": "2026-04-16",
+      "note": "Actualité publiée le 9 mars 2026, mise à jour le 16 avril 2026",
+      "consulte_le": "2026-11-22"
+    },
+    "source_complementaire": {
+      "titre": "Comment bénéficier du repas Crous à 1 € ?",
+      "editeur": "Étudiant.gouv",
+      "url": "https://www.etudiant.gouv.fr/fr/comment-beneficier-du-repas-crous-1-eu-3123",
+      "mis_a_jour_le": "2026-04-16",
+      "note": "Article publié le 16 avril 2026",
+      "consulte_le": "2026-11-22"
+    },
+    "texte": {
+      "titre": "Loi n° 2026-103 du 19 février 2026 de finances pour 2026",
+      "editeur": "Légifrance"
+    }
+  },
   "apl_loyers_plafonds": {
     "date_effet": "2026-10-01",
     "zones": [

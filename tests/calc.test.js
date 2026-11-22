@@ -116,6 +116,19 @@ test('mobilité master : les quatre conditions sont nécessaires', () => {
   }
 });
 
+test('repas Crous : 1 € par repas depuis le 4 mai 2026, un repas par service (service-public A18811)', () => {
+  const b = B.repas_crous;
+  assert.equal(b.prix_repas, 1);
+  assert.equal(b.date_effet, '2026-05-04');
+  assert.equal(b.max_par_service, 1);
+  assert.deepEqual(C.repasCrous(b, 5, 0), { repas_semaine: 5, cout_semaine: 5, cout_mois: 21.67, ancien_tarif_mois: 71.5 });
+  assert.deepEqual(C.repasCrous(b, 7, 7), { repas_semaine: 14, cout_semaine: 14, cout_mois: 60.67, ancien_tarif_mois: 200.2 });
+  assert.equal(C.repasCrous(b, 0, 0).cout_mois, 0);
+  assert.throws(() => C.repasCrous(b, 8, 0));
+  assert.throws(() => C.repasCrous(b, 2.5, 0));
+  assert.throws(() => C.repasCrous(b, -1, 0));
+});
+
 test('APL : loyers plafonds Caf au 1er octobre 2026', () => {
   const b = B.apl_loyers_plafonds;
   assert.deepEqual(C.loyerPlafondApl(b, 0, 0, false, 500), { plafond: 336.97, retenu: 336.97, au_dessus: 163.03 });

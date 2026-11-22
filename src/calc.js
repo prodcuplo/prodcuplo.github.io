@@ -106,6 +106,18 @@
     return { eligible: manque.length === 0, montant: manque.length === 0 ? b.montant : 0, manque };
   }
 
+  // --- Repas Crous à 1 € -------------------------------------------------
+  // Un seul repas à tarif social par service : au plus un midi et un soir par jour.
+  // Le coût mensuel est une moyenne sur l'année : 52 semaines / 12 mois.
+  function repasCrous(b, midis, soirs) {
+    [midis, soirs].forEach((n) => { if (!isNum(n) || n < 0 || n > 7 || !Number.isInteger(n)) throw new RangeError('nombre de repas par semaine entre 0 et 7'); });
+    const parSemaine = midis + soirs;
+    const coutSemaine = round2(parSemaine * b.prix_repas);
+    const coutMois = round2((parSemaine * b.prix_repas * 52) / 12);
+    const ancienMois = round2((parSemaine * b.ancien_tarif_non_boursier * 52) / 12);
+    return { repas_semaine: parSemaine, cout_semaine: coutSemaine, cout_mois: coutMois, ancien_tarif_mois: ancienMois };
+  }
+
   // --- Loyer plafond pris en compte pour l'APL --------------------------
   function loyerPlafondApl(b, zone, composition, colocation, loyer) {
     const table = colocation ? b.colocation : b.location;
@@ -132,5 +144,5 @@
     return Math.round(m2 * surface);
   }
 
-  return { round2, gratificationStage, pointsDistance, pointsCharge, echelonBourse, trancheAge, salaireApprenti, fraisInscription, mobiliteMaster, loyerPlafondApl, budget, loyerPrive };
+  return { round2, gratificationStage, pointsDistance, pointsCharge, echelonBourse, trancheAge, salaireApprenti, fraisInscription, mobiliteMaster, repasCrous, loyerPlafondApl, budget, loyerPrive };
 });
