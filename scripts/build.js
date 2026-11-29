@@ -137,7 +137,7 @@ ${submit('Estimer mon échelon')}</form>${RESULT}</div>
 ${officiel(b.simulateur_officiel, 'simulateur de bourse officiel')}
 <h2>Montant de la bourse par échelon en ${b.annee}</h2>
 ${table('', ['Échelon', 'Montant annuel', `Par mois sur ${b.nb_mensualites} mois`], b.echelons.map((e, i) => [`<a href="/bourse/${echSlug(e)}/">Échelon ${e}</a>`, eur(b.montants_annuels[i]), eur(b.montants_annuels[i] / b.nb_mensualites, 2)]), [1, 2])}
-<p>La bourse est versée en ${b.nb_mensualites} mensualités. Pour des études en outre-mer, le montant annuel est majoré de ${eur(b.majoration_outre_mer)}.</p>
+<p>La bourse est versée en ${b.nb_mensualites} mensualités. Pour des études en outre-mer, le montant annuel est majoré de ${eur(b.majoration_outre_mer)}. Avec une mention « Très bien » au bac, l'<a href="/outils/aide-au-merite/">aide au mérite</a> de ${eur(B.aide_merite.montant_annuel)} par an peut s'y ajouter.</p>
 <h2>Comment sont comptés les points de charge</h2>
 ${table('', ['Situation', 'Points'], [...pc.distance.map((d) => [d.max_km ? `Domicile familial situé de ${nb(d.min_km)} à ${nb(d.max_km)} km du lieu d'études` : `Domicile familial à ${nb(d.min_km)} km ou plus`, String(d.points)]), ['Pour chaque autre enfant à charge fiscale, hors candidat', String(pc.par_enfant_a_charge)], ['Pour chaque autre enfant à charge étudiant dans le supérieur', String(pc.par_enfant_etudiant_superieur)], ['Étudiant en situation de handicap (notification CDAPH valide)', String(pc.handicap_etudiant)], ['Étudiant aidant d\'un parent en situation de handicap ou en perte d\'autonomie', `${pc.etudiant_aidant} au maximum`]], [1])}
 <h2>Plafonds de ressources ${b.annee}</h2>
@@ -270,6 +270,39 @@ ${officiel(b.source.url, 'actualité « Le repas à 1 € accessible à tous les
 <p>Avant le ${dateFr(b.date_effet)}, le repas à ${eur(b.prix_repas)} était réservé aux étudiants boursiers et aux non-boursiers en situation de précarité. Les autres étudiants payaient le tarif social de ${eur(b.ancien_tarif_non_boursier, 2)} par repas. La mesure figure dans la ${esc(b.texte.titre)}.</p>
 <section class="sources" aria-labelledby="meth"><h2 id="meth">Méthode du calcul</h2><p>Coût par semaine : nombre de repas multiplié par ${eur(b.prix_repas)}. Coût par mois : moyenne sur l'année, soit le coût par semaine multiplié par 52 et divisé par 12. Le calcul suppose que vous mangez au Crous toutes les semaines : pendant les vacances et les fermetures des restaurants, la dépense réelle est plus faible. Les suppléments ne sont pas comptés.</p></section>
 ${sourcesBox([b.source, b.source_complementaire])}`,
+  });
+}
+
+// 5 ter. Aide au mérite
+{
+  const b = B.aide_merite;
+  const bo = B.bourse;
+  tool({
+    path: '/outils/aide-au-merite/', short: 'Aide au mérite', card: `${nb(b.montant_annuel)} € par an en plus de la bourse après une mention Très bien au bac.`,
+    title: `Aide au mérite ${b.annee} : ${nb(b.montant_annuel)} € en plus de la bourse, y avez-vous droit ?`,
+    description: `Boursier avec une mention Très bien au bac ? Vérifiez si vous avez droit à l'aide au mérite de ${nb(b.montant_annuel)} € par an (${b.nb_mensualites} mensualités de ${nb(b.mensualite)} €) et calculez votre total avec la bourse.`,
+    h1: `Aide au mérite ${b.annee} : y avez-vous droit, et combien au total avec la bourse ?`, tool: 'merite', data: { b, montants: bo.montants_annuels, echelons: bo.echelons },
+    body: `<p class="lead">L'aide au mérite est un complément de ${eur(b.montant_annuel)} par an à la bourse sur critères sociaux, pour les bacheliers ayant obtenu la mention « Très bien ». Répondez aux questions, et indiquez votre échelon pour connaître votre total.</p>
+<div class="card"><form id="calc" class="calc" novalidate><fieldset><legend>Vos conditions</legend>
+${check('m1', `Je perçois une bourse sur critères sociaux ou une allocation spécifique annuelle pour ${b.annee}`)}
+${check('m2', 'J\'ai obtenu la mention « Très bien » au baccalauréat français')}
+${check('m3', 'Je redouble cette année, pour une raison autre que médicale')}
+</fieldset>
+<div class="cols"><div class="field"><label for="deja">Nombre d'années où j'ai déjà perçu l'aide au mérite</label><select id="deja" name="deja">${[0, 1, 2, 3].map((n) => `<option value="${n}">${n === 3 ? '3 ou plus' : n}</option>`).join('')}</select></div>
+<div class="field"><label for="echelon">Mon échelon de bourse ${bo.annee} (facultatif)</label><select id="echelon" name="echelon"><option value="">Je ne sais pas, ou allocation spécifique</option>${bo.echelons.map((e, i) => `<option value="${i}">Échelon ${esc(e)} : ${eur(bo.montants_annuels[i])} par an</option>`).join('')}</select><small><a href="/outils/echelon-bourse/">Estimer mon échelon</a></small></div></div>
+${submit('Vérifier')}</form>${RESULT}</div>
+${officiel(b.source.url, 'fiche « Aide au mérite pour étudiant boursier » de service-public.gouv.fr')}
+<h2>Montant : ${eur(b.montant_annuel)} par an</h2>
+<p>L'aide au mérite est de ${eur(b.montant_annuel)} pour l'année ${b.annee}. Elle est versée de septembre à juin en ${b.nb_mensualites} mensualités de ${eur(b.mensualite)}, en plus des mensualités de la bourse. Elle n'est pas versée pendant les grandes vacances universitaires.</p>
+${table(`Bourse et aide au mérite ${b.annee}, par échelon`, ['Échelon', 'Bourse par an', 'Avec l\'aide au mérite, par an', 'Par mois, sur 10 mois'], bo.echelons.map((e, i) => [esc(e), eur(bo.montants_annuels[i]), eur(bo.montants_annuels[i] + b.montant_annuel), eur((bo.montants_annuels[i] + b.montant_annuel) / b.nb_mensualites, 2)]), [1, 2, 3])}
+<p>Ces totaux n'incluent pas la majoration de ${eur(bo.majoration_outre_mer)} prévue pour des études en outre-mer.</p>
+<h2>Qui y a droit ?</h2>
+<ul><li>Vous percevez une bourse sur critères sociaux ou une allocation spécifique annuelle pour l'année ${b.annee}.</li><li>Vous avez obtenu la mention « Très bien » au baccalauréat français, quelle que soit votre nationalité.</li><li>Vous êtes inscrit dans une formation qui ouvre droit à la bourse.</li></ul>
+<p>Un étudiant ne peut pas percevoir l'aide au mérite plus de ${b.max_aides} fois, y compris en cas de réorientation. En cas de redoublement, l'aide est perdue, sauf si le redoublement est dû à des raisons médicales. Comme pour la bourse, il faut respecter les obligations d'inscription, d'assiduité aux cours et de présence aux examens.</p>
+<h2>Démarches</h2>
+<p>Il n'y a pas de demande à faire en plus du dossier social étudiant (DSE). Le rectorat transmet au Crous la liste des bacheliers ayant obtenu la mention « Très bien ». Le Crous vous informe si vous pouvez percevoir l'aide, et la décision est prise par le recteur d'académie. En cas de refus, un recours gracieux est possible auprès du recteur dans les deux mois.</p>
+<section class="sources" aria-labelledby="meth"><h2 id="meth">Méthode du calcul</h2><p>Total par an : montant annuel de la bourse de l'échelon choisi plus ${eur(b.montant_annuel)}. Total par mois : ce total divisé par ${b.nb_mensualites} mensualités. L'outil ne décide pas de l'attribution : seul le Crous et le rectorat le font.</p></section>
+${sourcesBox([b.source, b.source_conditions, b.source_complementaire])}`,
   });
 }
 
@@ -437,6 +470,7 @@ ${table('', ['Sujet', 'Source', 'Date'], [
     ['Salaire des apprentis', `<a href="${B.apprenti.source.url}">${esc(B.apprenti.source.titre)}</a>`, 'Vérifiée par l\'éditeur le ' + dateFr(B.apprenti.source.verifie_le)],
     ['Droits d\'inscription et CVEC ' + B.inscription.annee, `<a href="${B.inscription.source.url}">${esc(B.inscription.source.titre)}</a>`, 'Vérifiée par l\'éditeur le ' + dateFr(B.inscription.source.verifie_le)],
     ['Aide à la mobilité en master', `<a href="${B.mobilite_master.source.url}">${esc(B.mobilite_master.source.titre)}</a>`, 'Publiée le ' + dateFr(B.mobilite_master.source.verifie_le)],
+    ['Aide au mérite ' + B.aide_merite.annee, `<a href="${B.aide_merite.source.url}">${esc(B.aide_merite.source.titre)}</a>`, 'Vérifiée par l\'éditeur le ' + dateFr(B.aide_merite.source.verifie_le)],
     ['Repas Crous à 1 €', `<a href="${B.repas_crous.source.url}">${esc(B.repas_crous.source.titre)}</a>`, 'Mise à jour par l\'éditeur le ' + dateFr(B.repas_crous.source.mis_a_jour_le)],
     ['Loyers plafonds des aides au logement', `<a href="${B.apl_loyers_plafonds.source.url}">${esc(B.apl_loyers_plafonds.source.titre)}</a>`, 'En vigueur au ' + dateFr(B.apl_loyers_plafonds.date_effet)],
     ['Résidences Crous', `<a href="${V.sources.crous.page}">${esc(V.sources.crous.titre)}</a>`, 'Téléchargé le ' + dateFr(V.genere_le)],

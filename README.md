@@ -46,6 +46,7 @@ Node 20 ou plus. Aucune dépendance à installer.
 | Salaire d'un apprenti | service-public F2918 | Les 9 montants publiés |
 | Frais d'inscription et CVEC | service-public F2865 | Montants publiés |
 | Aide à la mobilité master | etudiant.gouv.fr | Les 4 conditions |
+| Aide au mérite 2026-2027 | service-public F1010 (vérifiée le 3 septembre 2026), circulaire du 13 février 2026, etudiant.gouv.fr | 900 € = 10 x 90 €, échelon 1 + aide = 3 063 €, les 4 conditions |
 | Repas Crous à 1 € | service-public A18811, etudiant.gouv.fr (avril 2026) | Prix 1 €, un repas par service, coût mensuel = repas x 52 / 12 |
 | Loyer plafond APL | Barème Caf au 1er octobre 2026 | Valeurs publiées, rapport colocation |
 | Budget mensuel | Aucune (additions) | Additions |

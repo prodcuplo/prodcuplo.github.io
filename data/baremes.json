@@ -546,5 +546,35 @@
     },
     "simulateur_officiel": "https://www.service-public.gouv.fr/particuliers/vosdroits/R2972",
     "zonage_officiel": "https://www.service-public.gouv.fr/particuliers/vosdroits/R51090"
+  },
+  "aide_merite": {
+    "annee": "2026-2027",
+    "montant_annuel": 900,
+    "nb_mensualites": 10,
+    "mensualite": 90,
+    "max_aides": 3,
+    "source": {
+      "titre": "Aide au mérite pour étudiant boursier",
+      "editeur": "Service Public",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1010",
+      "verifie_le": "2026-09-03",
+      "consulte_le": "2026-11-29"
+    },
+    "source_conditions": {
+      "titre": "Circulaire du 13 février 2026 relative aux modalités d'attribution des bourses, des aides au mérite et des aides à la mobilité internationale pour 2026-2027 (BO n° 9 du 26 février 2026), partie « Aide au mérite »",
+      "editeur": "Ministère de l'Enseignement supérieur",
+      "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/bulletin-officiel-n-9-du-26-f-vrier-2026-39525.pdf",
+      "consulte_le": "2026-11-29"
+    },
+    "source_complementaire": {
+      "titre": "Aide au mérite",
+      "editeur": "Étudiant.gouv",
+      "url": "https://www.etudiant.gouv.fr/fr/aide-au-merite-1291",
+      "note": "Indique 900 € pour 2025-2026, montant identique à celui de service-public pour 2026-2027",
+      "consulte_le": "2026-11-29"
+    },
+    "texte": {
+      "titre": "Code de l'éducation, article D821-1"
+    }
   }
 }

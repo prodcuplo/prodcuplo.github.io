@@ -118,6 +118,25 @@
     return { repas_semaine: parSemaine, cout_semaine: coutSemaine, cout_mois: coutMois, ancien_tarif_mois: ancienMois };
   }
 
+  // --- Aide au mérite ----------------------------------------------------
+  // Conditions : service-public F1010 et circulaire du 13 février 2026.
+  // montantBourse : montant annuel de la bourse (0 ou null si inconnu).
+  function aideMerite(b, s, montantBourse) {
+    const manque = [];
+    if (!s.boursier) manque.push('percevoir une bourse sur critères sociaux ou une allocation spécifique annuelle pour l\'année ' + b.annee);
+    if (!s.mention_tb) manque.push('avoir obtenu la mention « Très bien » au baccalauréat français');
+    if (!isNum(s.deja_percues) || s.deja_percues < 0 || !Number.isInteger(s.deja_percues)) throw new RangeError('nombre d\'aides déjà perçues invalide');
+    if (s.deja_percues >= b.max_aides) manque.push('ne pas avoir déjà perçu l\'aide au mérite ' + b.max_aides + ' fois');
+    if (s.redoublement_non_medical) manque.push('ne pas redoubler, sauf pour raison médicale');
+    const eligible = manque.length === 0;
+    const res = { eligible, manque, montant_annuel: eligible ? b.montant_annuel : 0, mensualite: eligible ? b.mensualite : 0, total_annuel: null, total_mensuel: null };
+    if (eligible && isNum(montantBourse) && montantBourse > 0) {
+      res.total_annuel = round2(montantBourse + b.montant_annuel);
+      res.total_mensuel = round2(res.total_annuel / b.nb_mensualites);
+    }
+    return res;
+  }
+
   // --- Loyer plafond pris en compte pour l'APL --------------------------
   function loyerPlafondApl(b, zone, composition, colocation, loyer) {
     const table = colocation ? b.colocation : b.location;
@@ -144,5 +163,5 @@
     return Math.round(m2 * surface);
   }
 
-  return { round2, gratificationStage, pointsDistance, pointsCharge, echelonBourse, trancheAge, salaireApprenti, fraisInscription, mobiliteMaster, repasCrous, loyerPlafondApl, budget, loyerPrive };
+  return { round2, gratificationStage, pointsDistance, pointsCharge, echelonBourse, trancheAge, salaireApprenti, fraisInscription, mobiliteMaster, aideMerite, repasCrous, loyerPlafondApl, budget, loyerPrive };
 });

@@ -154,3 +154,28 @@ test('loyer privé : indicateur au m² multiplié par la surface', () => {
   assert.equal(C.loyerPrive(17.4, 20), 348);
   assert.throws(() => C.loyerPrive(17.4, 0));
 });
+
+test('aide au mérite 2026-2027 : 900 € par an en 10 mensualités de 90 € (service-public F1010)', () => {
+  const b = B.aide_merite;
+  assert.equal(b.montant_annuel, 900);
+  assert.equal(b.mensualite * b.nb_mensualites, b.montant_annuel);
+  const ok = { boursier: true, mention_tb: true, deja_percues: 0, redoublement_non_medical: false };
+  const r = C.aideMerite(b, ok, null);
+  assert.equal(r.eligible, true);
+  assert.equal(r.montant_annuel, 900);
+  assert.equal(r.mensualite, 90);
+  assert.equal(r.total_annuel, null);
+  // Échelon 1 (2 163 € par an) + 900 € = 3 063 € par an, soit 306,30 € par mois sur 10 mois.
+  const e1 = C.aideMerite(b, ok, B.bourse.montants_annuels[1]);
+  assert.equal(e1.total_annuel, 3063);
+  assert.equal(e1.total_mensuel, 306.3);
+  assert.equal(C.aideMerite(b, { ...ok, deja_percues: 2 }, null).eligible, true);
+  for (const bad of [{ boursier: false }, { mention_tb: false }, { deja_percues: 3 }, { redoublement_non_medical: true }]) {
+    const x = C.aideMerite(b, { ...ok, ...bad }, 4587);
+    assert.equal(x.eligible, false);
+    assert.equal(x.montant_annuel, 0);
+    assert.equal(x.total_annuel, null);
+    assert.equal(x.manque.length, 1);
+  }
+  assert.throws(() => C.aideMerite(b, { ...ok, deja_percues: 1.5 }, null));
+});

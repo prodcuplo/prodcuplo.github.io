@@ -116,6 +116,22 @@
       });
     },
 
+    merite: function () {
+      onSubmit(function () {
+        var e = $('echelon').value;
+        var montantBourse = e === '' ? null : D.montants[Number(e)];
+        var r = C.aideMerite(D.b, { boursier: $('m1').checked, mention_tb: $('m2').checked, redoublement_non_medical: $('m3').checked, deja_percues: Number($('deja').value) }, montantBourse);
+        if (r.eligible) {
+          show('<p>D\'après vos réponses</p><span class="big good">Vous remplissez les conditions</span><p>Aide au mérite : <strong>' + eur(r.montant_annuel, 0) + ' par an</strong>, soit ' + D.b.nb_mensualites + ' mensualités de ' + eur(r.mensualite, 0) + '.</p>' +
+            (r.total_annuel !== null ? '<p>Avec la bourse de l\'échelon ' + esc(D.echelons[Number(e)]) + ' (' + eur(montantBourse, 0) + ' par an), vous percevriez <strong>' + eur(r.total_annuel, 0) + ' par an</strong>, soit ' + eur(r.total_mensuel) + ' par mois sur ' + D.b.nb_mensualites + ' mois.</p>' : '') +
+            '<p class="muted">Aucune démarche en plus de votre dossier social étudiant : la décision est prise par le recteur et notifiée par le Crous.</p>' + ESTIM);
+        } else {
+          show('<p>D\'après vos réponses</p><span class="big">Conditions non remplies</span><p>Il faut :</p><ul>' +
+            r.manque.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' + ESTIM);
+        }
+      });
+    },
+
     repas: function () {
       onSubmit(function () {
         var m = num('midis'), so = num('soirs');
