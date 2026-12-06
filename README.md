@@ -43,7 +43,7 @@ Node 20 ou plus. Aucune dépendance à installer.
 | --- | --- | --- |
 | Gratification de stage | service-public F32131 | Exemple officiel 441 h = 1 984,50 € |
 | Échelon de bourse 2026-2027 | Arrêté du 26 mars 2026, circulaire du 13 février 2026, service-public F12214 | Cohérence du barème, bornes de chaque échelon |
-| Salaire d'un apprenti | service-public F2918 | Les 9 montants publiés |
+| Salaire d'un apprenti | service-public F2918 et F2300 (Smic au 1er décembre 2026) | Les 9 montants publiés |
 | Frais d'inscription et CVEC | service-public F2865 | Montants publiés |
 | Aide à la mobilité master | etudiant.gouv.fr | Les 4 conditions |
 | Aide au mérite 2026-2027 | service-public F1010 (vérifiée le 3 septembre 2026), circulaire du 13 février 2026, etudiant.gouv.fr | 900 € = 10 x 90 €, échelon 1 + aide = 3 063 €, les 4 conditions |

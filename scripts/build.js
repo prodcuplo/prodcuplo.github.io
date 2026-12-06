@@ -194,7 +194,7 @@ ${table(`Salaire brut mensuel minimum, Smic à ${nb(b.smic_mensuel_brut, 2)} €
 <p>Les apprentis de moins de 16 ans sont payés comme les 16 à 17 ans. À partir de 21 ans, l'employeur retient le montant le plus élevé entre le pourcentage du Smic et le même pourcentage du salaire minimum conventionnel de l'emploi. Si votre anniversaire vous fait changer de tranche, le nouveau taux s'applique le premier jour du mois suivant.</p>
 <h2>Brut ou net ?</h2>
 <p>Le salaire d'un apprenti est exonéré de cotisations salariales dans une certaine limite, fixée en pourcentage du Smic selon la date de signature du contrat. Sous cette limite, le net est très proche du brut. Les seuils exacts figurent dans la fiche officielle.</p>
-${sourcesBox([b.source], `<p>${esc(b.note_smic)}</p>`)}`,
+${sourcesBox([b.source, ...(b.sources_smic || [])], `<p>${esc(b.note_smic)}</p>`)}`,
   });
 }
 
